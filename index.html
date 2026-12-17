@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Deutsch Gym: Work, Free Time & Trips</title>
+<meta name="claude:search" content="A German vocabulary practice app for English speakers. It trains jobs, free-time activities, tourist destinations, asking for information and animals with an article trainer, sentence builder, gap fills, typing, listening, matching, flashcards and a grammar mini-test. Looks like a bright quiz workbook, similar to Duolingo-style drills.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--c:#fff;--t:#14213d;--m:#5b6784;--b:#d3dae6;--p:#14213d;--pt:#fff;--ok:#1b7f4b;--ok2:#d9f1e4;--no:#b4282d;--no2:#fbdcdc;--der:#2459c7;--die:#c2334d;--das:#1b8a5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1424;--c:#18203a;--t:#eaf0ff;--m:#9aa8cb;--b:#2c375a;--p:#ffd23f;--pt:#14213d;--ok:#6fe0a2;--ok2:#12382a;--no:#ff8a8f;--no2:#451b20;--der:#7ea6ff;--die:#ff8aa0;--das:#6fe0a2;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1424;--c:#18203a;--t:#eaf0ff;--m:#9aa8cb;--b:#2c375a;--p:#ffd23f;--pt:#14213d;--ok:#6fe0a2;--ok2:#12382a;--no:#ff8a8f;--no2:#451b20;--der:#7ea6ff;--die:#ff8aa0;--das:#6fe0a2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:28px;font-weight:800;margin:6px 0;letter-spacing:-.5px;cursor:pointer}
+.m{color:var(--m);font-size:14px}
+button,select,input{font:inherit;color:var(--t)}
+button{background:var(--c);border:2px solid var(--b);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){border-color:var(--t)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+button.pri{background:var(--p);color:var(--pt);border-color:var(--p);font-weight:600}
+select{background:var(--c);border:2px solid var(--b);border-radius:12px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.tile{text-align:left;display:block;width:100%;padding:14px}.tile b{display:block;font-size:19px}.tile span{font-size:14px;color:var(--m)}
+.tile i{font-style:normal;font-size:26px}
+.card{background:var(--c);border:2px solid var(--b);border-radius:18px;padding:18px;margin-top:12px}
+.fc{min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}
+.bar{display:flex;justify-content:space-between;margin-top:12px;font-weight:600}
+.prog{height:8px;background:var(--b);border-radius:8px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--p);border:0;background:var(--der)}
+.h{margin:0;color:var(--m);font-size:14px}.q{font-size:24px;margin:8px 0 14px;font-weight:800;white-space:pre-line}
+.opts{display:grid;gap:8px}.opts button{text-align:left}
+.art{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.art button{font-size:22px;font-weight:800;text-align:center}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+button.ok{background:var(--ok2);border-color:var(--ok)}button.no{background:var(--no2);border-color:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+input{width:100%;box-sizing:border-box;border:2px solid var(--b);border-radius:12px;padding:12px;background:var(--bg);font-size:19px}
+.chip{padding:8px 12px;min-height:40px}.zone{min-height:56px;border:2px dashed var(--b);border-radius:12px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cols div{display:grid;gap:8px;align-content:start}.cols button{text-align:left;font-size:15px}
+.fb{margin:12px 0;padding:10px 12px;border-radius:12px}.fb.ok{background:var(--ok2);color:var(--ok)}.fb.no{background:var(--no2);color:var(--no)}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .3s}}
+</style></head><body><main>
+<header><h1 id="logo">Deutsch Gym 🇩🇪</h1><div class="row" style="margin:0"><select id="tp" aria-label="Topic"><option value="All">All topics</option><option value="Work">Work</option><option value="Free">Free time</option><option value="Trips">Trips</option><option value="Info">Asking for info</option></select><button id="th" aria-label="Toggle theme">◐</button></div></header>
+<div id="app"></div></main>
+<script>
+const D={Work:`Patienten untersuchen|examine patients
+Patientengespräche dokumentieren|document discussions with patients
+Schüler unterrichten|teach pupils
+Gäste bedienen|serve guests
+Artikel schreiben|write articles
+Rechnungen kontrollieren|check invoices
+Softwareprogramme entwickeln|develop software programs
+technische Produkte konstruieren|construct technical products
+Autos verkaufen|sell cars
+Kunden beraten|advise clients
+mit Kollegen sprechen|talk with colleagues
+Kollegen informieren|inform colleagues
+E-Mails lesen und beantworten|read and answer e-mails
+Telefongespräche führen|conduct telephone conversations
+Termine vereinbaren und absagen|fix and cancel appointments
+Dokumente ausdrucken|print out documents
+an einer Besprechung teilnehmen|attend a meeting
+ein Projekt präsentieren|present a project
+den Kopierer reparieren|fix the copy machine`,
+Free:`Sport treiben|do sports
+Fußball spielen|play football
+eine Mannschaft trainieren|train a team
+mit Freunden reden|talk with friends
+Sprachen lernen|learn languages
+mit Freunden telefonieren|talk with friends over the phone
+Zeitung lesen|read the newspaper
+Fahrrad fahren|ride a bicycle
+Musik hören|listen to music
+Partys feiern|have parties
+tanzen|dance
+in der Kneipe sitzen|sit in a pub
+etwas für die Gesundheit tun|do something for your health
+etwas Schönes machen|do something nice
+etwas mit Freunden unternehmen|do something with friends`,
+Trips:`wie ein Märchenschloss aussehen|look like a castle in a fairy tale
+aus dem 19. Jahrhundert stammen|originate in the 19th century
+als das schönste Schloss in Bayern gelten|be known as the most beautiful castle in Bavaria
+ein Wahrzeichen der Stadt sein|be a symbol of the city
+ein Magnet für Touristen aus aller Welt sein|be a magnet for tourists from all over the world
+berühmt für die wunderschönen Gärten sein|be famous for the beautiful gardens
+zu den größten mittelalterlichen Burgen in Europa zählen|count amongst the biggest fortresses from the Middle Ages in Europe
+den Titel Bester Zoo Europas gewinnen|win the title Best Zoo in Europe
+eine wunderschöne Altstadt haben|have a beautiful historical centre
+südlich von München liegen|be located south from Munich
+im Süden von Deutschland liegen|be located in the South of Germany
+Möglichkeiten zur Übernachtung bieten|offer overnight accommodations
+einen Ausflug machen|go on an excursion
+Berge interessant finden|find mountains interesting
+ein berühmtes Ausflugsziel sein|be a famous tourist destination
+vor allem bei jungen Menschen sehr beliebt sein|be popular mainly with young people
+eine Stadt auf eine interessante Art kennenlernen|get to know a city in an interesting way
+eine fantastische Aussicht bieten|offer a fantastic view
+etwas Besonderes kaufen können|be able to buy something special
+mit der Seilbahn fahren|travel by cable way
+das Technikmuseum besuchen|visit the Museum of Technology
+warme Kleidung tragen müssen|need to wear warm clothes
+Ich war schon mehrmals dort.|I have been there more than once.
+Das musst du unbedingt sehen!|You must see it by all means!`,
+Info:`Ich hätte gern ein paar Informationen über den Zoo Leipzig.|I would like to have some information about the Leipzig Zoo.
+Bin ich da bei Ihnen richtig?|Am I talking to the right person?
+Wann hat das Museum geöffnet?|When is the museum open?
+Hat das Museum jeden Tag geöffnet?|Is the museum open every day?
+Wie viel kostet eine Eintrittskarte für Erwachsene?|How much does an entrance ticket cost for adults?
+Gibt es eine Sonderausstellung?|Is there a special exhibition?
+Gibt es auch ein Restaurant?|Is there also a restaurant?
+Wie lange dauert die Führung?|How long does the guided tour take?
+Was kann man erleben?|What can you experience?
+Gibt es Parkplätze?|Are there parking spaces?
+Darf man Hunde mitnehmen?|Is taking a dog with you allowed?
+Das klingt sehr gut. Vielen Dank für die Informationen.|This sounds perfect. Many thanks for the information.
+Tiere faszinierend finden|find animals fascinating
+vor Tieren Angst haben|be scared of animals`};
+const N=`der Kopierer|copy machine
+die Rechnung|invoice
+der Gast|guest
+der Kunde|client
+der Kollege|colleague
+die Besprechung|meeting
+das Projekt|project
+der Termin|appointment
+das Dokument|document
+die E-Mail|e-mail
+der Schüler|pupil
+der Patient|patient
+der Artikel|article
+die Zeitung|newspaper
+die Kneipe|pub
+die Musik|music
+die Gesundheit|health
+die Mannschaft|team
+die Sprache|language
+das Fahrrad|bicycle
+das Auto|car
+das Schloss|castle
+die Burg|fortress
+der Dom|cathedral
+die Altstadt|historical centre
+das Wahrzeichen|landmark, symbol
+der Garten|garden
+der Titel|title
+der Ausflug|excursion
+die Führung|guided tour
+der Parkplatz|parking space
+die Eintrittskarte|entrance ticket
+die Sonderausstellung|special exhibition
+das Restaurant|restaurant
+das Museum|museum
+der Zoo|zoo
+die Seilbahn|cable way
+die Dampflokomotive|steam locomotive
+das Technikmuseum|Museum of Technology
+der Besucher|visitor
+die Aussicht|view
+das Denkmal|monument
+der Tatort|crime scene
+das Jahrhundert|century
+der Berg|mountain
+die Stadt|city
+der Preis|price
+die Information|information
+die Öffnungszeit|opening time
+die Ameise|ant
+der Affe|monkey
+der Bär|bear
+der Fisch|fish
+der Hund|dog
+der Löwe|lion
+die Maus|mouse
+die Mücke|mosquito
+das Pferd|horse
+die Schlange|snake
+die Spinne|spider
+der Wal|whale`;
+const GR=[['Ich fahre mit ___ Seilbahn.',['der','die','den'],'mit + dative: feminine die becomes der.'],
+['Wir besuchen ___ Technikmuseum.',['das','dem','der'],'Accusative neuter stays das.'],
+['Er hat Angst vor ___ Tieren.',['den','die','der'],'vor + dative plural: den … -en.'],
+['München liegt ___ Süden von Deutschland.',['im','am','zu'],'im Süden = in dem Süden.'],
+['Der Bau ___ Doms hat 632 Jahre gedauert.',['des','dem','den'],'Genitive masculine: des Doms.'],
+['Which word order is correct?',['Heute präsentiere ich ein Projekt.','Heute ich präsentiere ein Projekt.','Ich heute präsentiere ein Projekt.'],'The conjugated verb is always in position 2.'],
+['Wir ___ warme Kleidung tragen.',['müssen','muss','musst'],'wir → müssen.'],
+['Das Museum ___ jeden Tag geöffnet.',['hat','ist','wird'],'The set phrase is “hat geöffnet”.'],
+['Plural of der Hund:',['die Hunde','die Hunds','die Hünde'],'Hund → Hunde.'],
+['Sie ___ Kunden.',['berät','beratet','berate'],'beraten: er/sie berät (a → ä).'],
+['Ich ___ schon mehrmals dort.',['war','bin','habe'],'Simple past of sein: ich war.'],
+['Er ___ an der Besprechung ___.',['nimmt … teil','teilnimmt … –','nehmt … teil'],'Separable verb teilnehmen: nimmt … teil.'],
+['Das Schloss ist berühmt ___ die Gärten.',['für','von','über'],'berühmt für + accusative.'],
+['Ich finde Berge ___.',['interessant','interessanten','interessante'],'A predicative adjective takes no ending.'],
+['Gibt es ___ Restaurant?',['ein','eine','einen'],'Neuter, accusative: ein Restaurant.'],
+['Ich telefoniere ___ Freunden.',['mit','bei','für'],'telefonieren mit + dative.'],
+['Wie lange ___ die Führung?',['dauert','dauern','dauerst'],'die Führung = she/it: dauert.'],
+['Das ist ___ Wahrzeichen der Stadt.',['ein','eine','einer'],'das Wahrzeichen is neuter: ein.']];
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5),pick=(a,n)=>sh(a).slice(0,n);
+const ph=[];for(const k in D)D[k].split('\n').forEach(l=>{const[a,b]=l.split('|');ph.push({k,de:a,en:b})});
+const nn=N.split('\n').map(l=>{const[a,b]=l.split('|'),[ar,w]=a.split(' ');return{ar,w,en:b}});
+let topic='All',Q=[],i=0,score=0,mode='',S={xp:0,best:{}};
+try{S=JSON.parse(localStorage.getItem('dg'))||S}catch(e){}
+const save=()=>{try{localStorage.setItem('dg',JSON.stringify(S))}catch(e){}};
+const pool=()=>topic=='All'?ph:ph.filter(p=>p.k==topic);
+const norm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[^a-z0-9]/g,'');
+const o=(p,k)=>sh([p[k],...pick(pool().filter(x=>x!==p),3).map(x=>x[k])]);
+const MALE=/stefan|conrad|killian|florian|markus|martin|yannick|jonas|hans|klaus|jörg|thomas|daniel|male|männlich/i,FEM=/female|weiblich|katja|amala|hedda|petra|anna|marlene|vicki|sabine|helena|viktoria|google/i;
+let VS=[];const lv=()=>{try{VS=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang))}catch(e){}};lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
+const voice=()=>{if(!VS.length)lv();const s=v=>(MALE.test(v.name)?4:0)+(/natural|neural|online|enhanced|premium/i.test(v.name)?2:0)-(FEM.test(v.name)?5:0)+(v.lang=='de-DE'?1:0);return[...VS].sort((a,b)=>s(b)-s(a))[0]};
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t),v=voice();u.lang='de-DE';if(v){u.voice=v;u.lang=v.lang}if(!v||!MALE.test(v.name))u.pitch=.7;u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const gq=g=>({t:'mc',h:'Grammar',q:g[0],o:sh(g[1]),a:g[1][0],ex:g[2]});
+const G={
+art:()=>{const n=pick(nn,1)[0];return{t:'art',h:'Which article?',q:'___ '+n.w+'\n('+n.en+')',a:n.ar,ex:n.ar+' '+n.w+' = '+n.en,say:n.ar+' '+n.w}},
+de2en:()=>{const p=pick(pool(),1)[0];return{t:'mc',h:'Choose the English meaning',q:p.de,o:o(p,'en'),a:p.en,say:p.de}},
+en2de:()=>{const p=pick(pool(),1)[0];return{t:'mc',h:'Choose the German',q:p.en,o:o(p,'de'),a:p.de,say:p.de}},
+type:()=>{const p=pick(pool(),1)[0];return{t:'type',h:'Type it in German',q:p.en,a:p.de,say:p.de}},
+listen:()=>{const p=pick(pool(),1)[0];return{t:'type',h:'Listen and type what you hear',q:'🔊 ???',a:p.de,say:p.de,l:1,ex:p.en}},
+build:()=>{const p=pick(pool().filter(x=>x.de.split(' ').length>2),1)[0];return{t:'build',h:'Tap the words in the right order',q:p.en,a:p.de,say:p.de}},
+gap:()=>{const p=pick(pool().filter(x=>x.de.split(' ').some(w=>w.length>3)),1)[0],w=p.de.split(' '),m=pick(w.filter(x=>x.length>3),1)[0];
+ return{t:'mc',h:'Fill the gap',q:w.map(x=>x==m?'____':x).join(' ')+'\n('+p.en+')',o:sh([m,...pick([...new Set(pool().flatMap(x=>x.de.split(' ')).filter(x=>x.length>3&&x!=m))],3)]),a:m,say:p.de}},
+gram:()=>gq(pick(GR,1)[0]),
+match:()=>({t:'match',h:'Match the German with the English',ps:pick(pool(),5)}),
+noun:()=>{const n=pick(nn,1)[0];return{t:'mc',h:'Choose the German noun with its article',q:n.en,o:sh([n,...pick(nn.filter(x=>x!==n),3)]).map(x=>x.ar+' '+x.w),a:n.ar+' '+n.w,say:n.ar+' '+n.w}}};
+const M={'Flashcards':['🃏','Flip cards with audio, both directions'],
+'Article trainer':['🎯','der, die or das? 60 nouns',['art']],
+'Noun quiz':['🧩','Pick the noun with the right article',['noun']],
+'Translate (choice)':['🔀','German ⇄ English multiple choice',['de2en','en2de']],
+'Type it':['⌨️','Type the German phrase',['type']],
+'Sentence builder':['🧱','Tap words into the correct order',['build']],
+'Fill the gap':['🕳️','Find the missing word',['gap']],
+'Listening':['🎧','Hear it, then type it',['listen']],
+'Matching':['🔗','Pair phrases with translations',['match']],
+'Grammar mini-test':['📝','Cases, verbs, word order',['gram']],
+'Final test':['🏆','20 mixed questions with a score',['art','noun','de2en','en2de','type','build','gap','gram','listen','match']]};
+function home(){mode='';$('#app').innerHTML=`<p class=m>${ph.length} phrases and ${nn.length} nouns on work, free time, trips and asking for information. Every round is generated fresh, so the practice never runs out. ⭐ ${S.xp} XP</p><div class=grid>${Object.entries(M).map(([k,v])=>`<button class=tile data-m="${k}"><i>${v[0]}</i><b>${k}</b><span>${v[1]}${S.best[k]!=null?' · best '+S.best[k]+'%':''}</span></button>`).join('')}</div>`;
+ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>start(b.dataset.m))}
+function start(m){mode=m;i=0;score=0;if(m=='Flashcards')return flash();
+ const k=M[m][2],n=m=='Final test'?20:m=='Grammar mini-test'?GR.length:m=='Matching'?4:10;
+ Q=m=='Grammar mini-test'?sh(GR).map(gq):Array.from({length:n},(_,j)=>G[k[j%k.length]]());
+ if(m=='Final test')Q=sh(Q);show()}
+function done(ok,q,x){if(q.d)return;q.d=1;if(ok){score++;S.xp+=10;save()}
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✔ Richtig!':'✘ Not quite.'} ${x||''}</div><button class=pri id=nx>${i+1<Q.length?'Next':'Finish'}</button>`;
+ $('#nx').onclick=()=>{i++;show()};$('#nx').focus();if(q.say&&!q.l)speak(q.say)}
+const ans=q=>'Answer: <b>'+q.a+'</b>'+(q.ex?' · '+q.ex:'');
+function show(){const q=Q[i];if(!q)return end();
+ $('#app').innerHTML=`<div class=bar><span>${mode}</span><span>${i+1}/${Q.length} · ✔ ${score}</span></div><div class=prog><i style="width:${i/Q.length*100}%"></i></div><div class=card><p class=h>${q.h}</p><h2 class=q>${q.q||''}</h2><div id=ans></div><div id=fb></div></div>`;
+ const A=$('#ans');
+ if(q.t=='mc'){A.className='opts';A.innerHTML=q.o.map(x=>`<button>${x}</button>`).join('');A.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.d)return;const ok=b.textContent==q.a;b.className=ok?'ok':'no';if(!ok)[...A.children].find(c=>c.textContent==q.a).className='ok';done(ok,q,q.ex||'')})}
+ if(q.t=='art'){A.className='art';A.innerHTML=['der','die','das'].map(x=>`<button class=${x}>${x}</button>`).join('');A.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.d)return;const ok=b.textContent==q.a;b.classList.add(ok?'ok':'no');done(ok,q,q.ex)})}
+ if(q.t=='type'){A.innerHTML=`<input id=in autocomplete=off autocapitalize=off spellcheck=false placeholder="auf Deutsch …"><div class=row>${[...'äöüß'].map(c=>`<button class=u>${c}</button>`).join('')}${q.say?'<button id=pl>🔊 Play</button>':''}<button class=pri id=ck>Check</button></div>`;
+  const I=$('#in');I.focus();A.querySelectorAll('.u').forEach(b=>b.onclick=()=>{I.value+=b.textContent;I.focus()});
+  if(q.say)$('#pl').onclick=()=>speak(q.say);if(q.l)speak(q.say);
+  const ck=()=>{if(q.d)return;const ok=norm(I.value)==norm(q.a);done(ok,q,ans(q))};$('#ck').onclick=ck;I.onkeydown=e=>{if(e.key=='Enter')q.d?$('#nx').click():ck()}}
+ if(q.t=='build'){const w=q.a.split(' ');let bank=sh(w.map((x,j)=>({x,j}))),out=[];
+  A.innerHTML='<div class=zone id=out></div><div class=zone id=bk style="border-style:solid"></div><div class=row><button class=pri id=ck>Check</button><button id=rs>Reset</button></div>';
+  const r=()=>{const f=l=>l.map(t=>`<button class=chip data-j=${t.j}>${t.x}</button>`).join('');$('#out').innerHTML=f(out);$('#bk').innerHTML=f(bank);
+   $('#out').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.d)return;const k=out.findIndex(t=>t.j==b.dataset.j);bank.push(out.splice(k,1)[0]);r()});
+   $('#bk').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.d)return;const k=bank.findIndex(t=>t.j==b.dataset.j);out.push(bank.splice(k,1)[0]);r()})};r();
+  $('#rs').onclick=()=>{if(!q.d){bank=sh(bank.concat(out));out=[];r()}};$('#ck').onclick=()=>done(norm(out.map(t=>t.x).join(''))==norm(q.a),q,ans(q))}
+ if(q.t=='match'){let L=q.ps,R=sh(q.ps),sel=null,bad=0,got=0;A.className='cols';
+  A.innerHTML=`<div>${L.map((p,j)=>`<button data-l=${j}>${p.de}</button>`).join('')}</div><div>${R.map((p,j)=>`<button data-r=${j}>${p.en}</button>`).join('')}</div>`;
+  A.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.disabled)return;A.querySelectorAll('[data-l]').forEach(x=>x.style.borderColor='');sel=b;b.style.borderColor='var(--der)'});
+  A.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!sel||b.disabled)return;
+   if(L[sel.dataset.l]===R[b.dataset.r]){sel.className=b.className='ok';sel.disabled=b.disabled=true;sel=null;if(++got==5)done(!bad,q,bad?bad+' mistake(s)':'No mistakes!')}
+   else{bad++;b.className='no';setTimeout(()=>b.className='',500)}})}
+}
+function end(){const p=Math.round(score/Q.length*100);S.best[mode]=Math.max(S.best[mode]||0,p);save();
+ $('#app').innerHTML=`<div class=card><h2 class=q>${p>=80?'🎉 Sehr gut!':p>=50?'👍 Gut gemacht!':'💪 Keep practising!'}</h2><p class=q>${score} / ${Q.length} (${p}%)</p><p class=m>⭐ ${S.xp} XP</p><div class=row><button class=pri id=ag>Try again</button><button id=hm>Menu</button></div></div>`;
+ $('#ag').onclick=()=>start(mode);$('#hm').onclick=home}
+function flash(){let L=sh([...pool(),...nn.map(n=>({de:n.ar+' '+n.w,en:n.en}))]),j=0,f=0,rv=0;
+ const r=()=>{const c=L[j];$('#app').innerHTML=`<div class=bar><span>Flashcards</span><span>${j+1}/${L.length}</span></div><div class="card fc" id=fc><h2 class=q>${f?(rv?c.de:c.en):(rv?c.en:c.de)}</h2><span class=m>${f?'':'tap to flip'}</span></div><div class=row><button id=pv>← Back</button><button id=sp>🔊</button><button id=rv>⇄ Direction</button><button class=pri id=nx2>Next →</button></div>`;
+  $('#fc').onclick=()=>{f=!f;r()};$('#pv').onclick=()=>{j=(j+L.length-1)%L.length;f=0;r()};$('#nx2').onclick=()=>{j=(j+1)%L.length;f=0;r()};$('#sp').onclick=()=>speak(L[j].de);$('#rv').onclick=()=>{rv=!rv;f=0;r()}};r()}
+$('#logo').onclick=home;$('#tp').onchange=e=>{topic=e.target.value;home()};
+$('#th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+home();
+</script></body></html>
